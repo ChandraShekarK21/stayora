@@ -75,7 +75,7 @@
 <nav class="navbar navbar-expand-md bg-body-light border-bottom border-dark sticky-top">
   <div class="container-fluid">
     <!-- Brand -->
-    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
+    <a class="navbar-brand" href="/listings" aria-label="Stayora home"><i class="fa-regular fa-compass"></i></a>
 
     <!-- Toggler for mobile -->
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
@@ -124,7 +124,7 @@
       <% } %>
 
       <div class="navbar-nav ms-auto">
-        <a class="nav-link" href="/listings/new">Airbnb your home</a>
+        <a class="nav-link" href="/listings/new">List your property</a>
         <% if (currentUser) { %>
           <a class="nav-link" href="/logout"><b>Logout</b></a>
           <% } else { %>
