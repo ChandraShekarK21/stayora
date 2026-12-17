@@ -100,7 +100,9 @@ app.use("/demouser", async (req, res) => {
   let registeredUser = await User.register(demoUser, 'fakepassword');
   res.send('registeredUser: ' + registeredUser);
 });
-
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
 app.use("/", userRouter);
