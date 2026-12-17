@@ -15,7 +15,7 @@ module.exports.signup =async (req, res) => {
                 req.flash('error', 'An error occurred during login. Please try again.');
                 return res.redirect('/login');
             }
-            req.flash('success', 'WELCOME TO WANDERLUST!');
+            req.flash('success', 'WELCOME TO STAYORA!');
             res.redirect('/listings');
         });
         

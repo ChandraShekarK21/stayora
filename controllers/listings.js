@@ -1,6 +1,7 @@
 const Listing = require('../models/listing');
 const mbxGeocoding = require('@mapbox/mapbox-sdk/services/geocoding');
 const ExpressError = require('../utils/ExpressError');
+const safeJson = require('../utils/safeJson');
 const maptoken= process.env.MAP_TOKEN;
 const  geocodingClient = mbxGeocoding({ accessToken: maptoken });
 
@@ -36,12 +37,17 @@ module.exports.showListing = async (req, res) => {
       path: "reviews",
       populate: { path: "author", select: "username" },
     })
-    .populate("owner");
+    .populate("owner", "username");
   if (!listing) {
     req.flash('error', 'Listing you requested for not exists');
     return res.redirect("/listings");
   }
-  res.render("listings/show.ejs", { listing });
+  const mapDataJson = safeJson({
+    mapToken: maptoken,
+    location: listing.location,
+    coordinates: listing.geometry.coordinates,
+  });
+  res.render("listings/show.ejs", { listing, mapDataJson });
 };
 
 module.exports.createListing = async (req, res) => {

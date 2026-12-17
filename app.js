@@ -92,16 +92,24 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use("/demouser", async (req, res) => {
-  let demoUser = new User({
-     email: 'fake@example.com' ,
-     username: 'fakeuser'
+if (process.env.NODE_ENV !== "production") {
+  app.get("/demouser", async (req, res) => {
+    let demoUser = new User({
+      email: 'fake@example.com',
+      username: 'fakeuser'
+    });
+    let registeredUser = await User.register(demoUser, 'fakepassword');
+    res.send('registeredUser: ' + registeredUser);
   });
-  let registeredUser = await User.register(demoUser, 'fakepassword');
-  res.send('registeredUser: ' + registeredUser);
-});
+}
 app.get("/", (req, res) => {
     res.redirect("/listings");
+});
+app.get("/privacy", (req, res) => {
+  res.render("privacy.ejs");
+});
+app.get("/terms", (req, res) => {
+  res.render("terms.ejs");
 });
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);

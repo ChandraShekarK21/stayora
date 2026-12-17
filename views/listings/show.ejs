@@ -1,9 +1,5 @@
 <% layout('layouts/boilerplate') %>
-<script>
-    const maptoken="<%= process.env.MAP_TOKEN %>";
-    const listing=<%- JSON.stringify(listing) %>;
-
-</script>
+<script id="listing-map-data" type="application/json"><%- mapDataJson %></script>
     <body>
         <div class="row mt-3">
             <div class="col-8 offset-2">

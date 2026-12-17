@@ -1,0 +1,24 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="row mt-3">
+    <div class="col-8 offset-2">
+        <h2>Privacy Policy</h2>
+        <p>This page describes how the current Stayora application handles information. The site operator's deployment and configuration determine the specific database and service accounts used.</p>
+
+        <h4>Information handled</h4>
+        <ul>
+            <li>Account registration collects a username, email address and password. Authentication is handled with Passport Local Mongoose.</li>
+            <li>Listings contain the title, description, category, price, location, country, uploaded image and map coordinates. Reviews contain a comment, rating and author account.</li>
+            <li>The application stores account, listing and review records in MongoDB using the configured database connection. Login sessions are stored in MongoDB as well.</li>
+            <li>The application uses a session cookie configured as HTTP-only, with a maximum age of one week.</li>
+        </ul>
+
+        <h4>How information is used and displayed</h4>
+        <p>Account information is used for registration and login. Listing and review information is used to provide the site's listing and review features. Listing details and review comments are visible to visitors; the listing owner's username is shown publicly, but the owner's email address is not included in the public listing data.</p>
+        <p>Uploaded listing images are sent to Cloudinary for storage. Listing location text is sent to Mapbox for geocoding, and the resulting coordinates and map are used to display the listing location. The site also loads interface resources from third-party CDNs and Google Fonts.</p>
+
+        <h4>Retention and choices</h4>
+        <p>Listings and reviews remain stored until they are removed through the application's available deletion features or by the site operator. The current application does not provide an account deletion feature or define a separate retention schedule for account records and sessions.</p>
+        <p>The current application has no in-app privacy request or contact form. For questions about this deployment or its data, contact the site operator through the contact channel where you accessed Stayora.</p>
+    </div>
+</div>
